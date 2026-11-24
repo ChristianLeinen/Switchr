@@ -18,9 +18,8 @@
   "impressum": {
     "banner": "开源软件署名与自托管部署声明:",
     "authorHeading": "作者与官方项目仓库:",
-    "authorLine": "作者 / 维护者: Christian Leinen",
-    "emailLabel": "电子邮箱:",
-    "websiteLabel": "官方网站 / 代码仓库:",
+    "authorLine": "作者: Christian Leinen",
+    "repositoryLabel": "代码仓库:",
     "regionLine": "德国 / 欧盟",
     "operatorHeading": "自托管实例运营方责任:",
     "operatorBody": "Switchr 作为免费开源软件分发，作者不将其作为中心化服务进行托管或运营。部署并托管此实例的组织或个人作为唯一运营方承担全部责任，包括遵守适用的地方法律或法定公告要求（如适用时的德国 DDG 第5条 / MStV 第18条）。"

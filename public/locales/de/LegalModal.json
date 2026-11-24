@@ -18,9 +18,8 @@
   "impressum": {
     "banner": "Open-Source-Software-Attribution & Hinweis für selbst gehostete Bereitstellungen:",
     "authorHeading": "Autor & Offizielles Projekt-Repository:",
-    "authorLine": "Autor / Betreuer: Christian Leinen",
-    "emailLabel": "E-Mail:",
-    "websiteLabel": "Website / Repository:",
+    "authorLine": "Autor: Christian Leinen",
+    "repositoryLabel": "Repository:",
     "regionLine": "Deutschland / Europäische Union",
     "operatorHeading": "Verantwortlichkeit der Betreiber selbst gehosteter Instanzen:",
     "operatorBody": "Switchr wird als freie Open-Source-Software bereitgestellt und vom Autor nicht als zentraler Dienst gehostet oder betrieben. Wer diese Instanz bereitstellt und betreibt, ist als Betreiber allein verantwortlich – einschließlich der Einhaltung geltender lokaler oder gesetzlicher Informationspflichten (z. B. § 5 DDG / § 18 MStV in Deutschland, sofern anwendbar)."

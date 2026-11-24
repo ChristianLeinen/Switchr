@@ -18,9 +18,8 @@
   "impressum": {
     "banner": "Open-Source Software Attribution & Self-Hosted Deployment Notice:",
     "authorHeading": "Author & Official Project Repository:",
-    "authorLine": "Author / Maintainer: Christian Leinen",
-    "emailLabel": "Email:",
-    "websiteLabel": "Website / Repository:",
+    "authorLine": "Author: Christian Leinen",
+    "repositoryLabel": "Repository:",
     "regionLine": "Germany / European Union",
     "operatorHeading": "Self-Hosted Instance Operator Responsibility:",
     "operatorBody": "Switchr is distributed as free, open-source software and is not hosted or operated as a central service by the author. Whoever deploys and hosts this instance is solely responsible as its operator, including compliance with any applicable local legal or statutory notice requirements (such as § 5 DDG / § 18 MStV in Germany, where applicable)."

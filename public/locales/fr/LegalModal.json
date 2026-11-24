@@ -18,9 +18,8 @@
   "impressum": {
     "banner": "Attribution du logiciel open source & avis pour déploiements auto-hébergés :",
     "authorHeading": "Auteur & Dépôt officiel du projet :",
-    "authorLine": "Auteur / Mainteneur : Christian Leinen",
-    "emailLabel": "E-mail :",
-    "websiteLabel": "Site web / Dépôt :",
+    "authorLine": "Auteur : Christian Leinen",
+    "repositoryLabel": "Dépôt :",
     "regionLine": "Allemagne / Union européenne",
     "operatorHeading": "Responsabilité de l'exploitant d'une instance auto-hébergée :",
     "operatorBody": "Switchr est distribué en tant que logiciel libre et open source et n'est ni hébergé ni exploité en tant que service centralisé par l'auteur. Toute personne ou organisation déployant et hébergeant cette instance en est seule responsable en tant qu'exploitant, y compris pour le respect des obligations légales ou mentions réglementaires locales applicables (telles que § 5 DDG / § 18 MStV en Allemagne, le cas échéant)."

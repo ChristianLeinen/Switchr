@@ -18,9 +18,8 @@
   "impressum": {
     "banner": "オープンソースソフトウェアの帰属表示 & セルフホスト展開に関する通知:",
     "authorHeading": "開発者 & 公式プロジェクトリポジトリ:",
-    "authorLine": "開発者 / メンテナー: Christian Leinen",
-    "emailLabel": "メール:",
-    "websiteLabel": "Webサイト / リポジトリ:",
+    "authorLine": "開発者: Christian Leinen",
+    "repositoryLabel": "リポジトリ:",
     "regionLine": "ドイツ / 欧州連合 (EU)",
     "operatorHeading": "セルフホストインスタンス運用者の責任:",
     "operatorBody": "Switchr は無償のオープンソースソフトウェアとして配布されており、開発者によって中央サービスとしてホスティングまたは運用されるものではありません。本インスタンスを展開・ホスティングする者が運用者として単独で責任を負い、適用される現地法令や法定表示義務（該当する場合、ドイツの DDG 第5条 / MStV 第18条など）の遵守を含みます。"

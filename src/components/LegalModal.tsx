@@ -152,8 +152,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose, onSelectT
                 <h3 className="font-semibold text-slate-900 dark:text-white mb-1">{t('impressum.authorHeading')}</h3>
                 <p className="font-mono text-xs text-slate-700 dark:text-slate-300">
                   {t('impressum.authorLine')}<br />
-                  {t('impressum.emailLabel')} <a href="mailto:christian@leinensoft.de" className="text-sky-600 dark:text-sky-400 underline hover:text-sky-500 dark:hover:text-sky-300">christian@leinensoft.de</a><br />
-                  {t('impressum.websiteLabel')} <a href="https://github.com/ChristianLeinen/Switchr" target="_blank" rel="noopener noreferrer" className="text-sky-600 dark:text-sky-400 underline hover:text-sky-500 dark:hover:text-sky-300">https://github.com/ChristianLeinen/Switchr</a><br />
+                  {t('impressum.repositoryLabel')} <a href="https://github.com/ChristianLeinen/Switchr" target="_blank" rel="noopener noreferrer" className="text-sky-600 dark:text-sky-400 underline hover:text-sky-500 dark:hover:text-sky-300">https://github.com/ChristianLeinen/Switchr</a><br />
                   {t('impressum.regionLine')}
                 </p>
               </div>

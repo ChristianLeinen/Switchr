@@ -9,18 +9,13 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
   const { t } = useTranslation('Footer');
-  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="mt-auto border-t border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-[#060911]/95 text-slate-500 dark:text-slate-400 text-xs transition-colors duration-150">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          {/* Copyright & Brand */}
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
-            <span className="text-slate-800 dark:text-slate-300 font-medium">
-              {t('brand.copyright', { year: currentYear })}
-            </span>
-            <span className="hidden sm:inline text-slate-300 dark:text-slate-600">|</span>
+          {/* Brand */}
+          <div className="flex items-center justify-center sm:justify-start text-center sm:text-left">
             <span className="text-slate-600 dark:text-slate-400 text-[11px] flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               {t('brand.engineeredInEu')}

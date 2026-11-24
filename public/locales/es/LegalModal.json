@@ -18,9 +18,8 @@
   "impressum": {
     "banner": "Atribución de software de código abierto y aviso para despliegues autoalojados:",
     "authorHeading": "Autor y repositorio oficial del proyecto:",
-    "authorLine": "Autor / Responsable: Christian Leinen",
-    "emailLabel": "Correo electrónico:",
-    "websiteLabel": "Sitio web / Repositorio:",
+    "authorLine": "Autor: Christian Leinen",
+    "repositoryLabel": "Repositorio:",
     "regionLine": "Alemania / Unión Europea",
     "operatorHeading": "Responsabilidad del operador de instancias autoalojadas:",
     "operatorBody": "Switchr se distribuye como software libre y de código abierto y no es alojado ni operado como un servicio centralizado por su autor. Quien despliega y aloja esta instancia es el único responsable como operador, incluido el cumplimiento de las obligaciones legales o avisos oficiales aplicables localmente (como los §§ 5 DDG / 18 MStV en Alemania, cuando corresponda)."
