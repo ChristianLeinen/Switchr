@@ -1,7 +1,7 @@
 {
   "summary": {
     "title": "Servers",
-    "hostsFleetLabel": "Hosts Fleet",
+    "hostsFleetLabel": "Servers",
     "servicesLabel": "Services",
     "activeLocksLabel": "Active Locks"
   },
@@ -15,8 +15,8 @@
     "buttonRefreshingTitle": "Refreshing fleet states..."
   },
   "filterToolbar": {
-    "allHosts": "All Hosts ({{count}})",
-    "searchPlaceholder": "Search hosts, services, or profiles...",
+    "allHosts": "All Servers ({{count}})",
+    "searchPlaceholder": "Search servers, services, or profiles...",
     "clearSearchAriaLabel": "Clear search",
     "clearSearchTitle": "Clear search"
   },

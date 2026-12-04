@@ -1,7 +1,7 @@
 {
   "summary": {
     "title": "Server",
-    "hostsFleetLabel": "Host-Flotte",
+    "hostsFleetLabel": "Server",
     "servicesLabel": "Dienste",
     "activeLocksLabel": "Aktive Sperren"
   },
@@ -15,8 +15,8 @@
     "buttonRefreshingTitle": "Flottenstatus wird aktualisiert..."
   },
   "filterToolbar": {
-    "allHosts": "Alle Hosts ({{count}})",
-    "searchPlaceholder": "Hosts, Dienste oder Profile suchen...",
+    "allHosts": "Alle Server ({{count}})",
+    "searchPlaceholder": "Server, Dienste oder Profile suchen...",
     "clearSearchAriaLabel": "Suche leeren",
     "clearSearchTitle": "Suche leeren"
   },

@@ -46,15 +46,18 @@ export const FleetView: React.FC<FleetViewProps> = ({
   const [selectedHostForDetails, setSelectedHostForDetails] = useState<TargetHost | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const categories = useMemo(() => {
-    const unique = new Set<string>();
+  const { categories, categoryCounts } = useMemo(() => {
+    const counts = new Map<string, number>();
     hosts.forEach((host) => {
       const trimmed = host.category?.trim();
       if (trimmed) {
-        unique.add(trimmed);
+        counts.set(trimmed, (counts.get(trimmed) ?? 0) + 1);
       }
     });
-    return Array.from(unique);
+    return {
+      categories: Array.from(counts.keys()),
+      categoryCounts: counts,
+    };
   }, [hosts]);
 
   useEffect(() => {
@@ -202,7 +205,7 @@ export const FleetView: React.FC<FleetViewProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
             >
-              {category}
+              {category} ({categoryCounts.get(category) ?? 0})
             </button>
           ))}
         </div>

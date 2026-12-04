@@ -1,7 +1,7 @@
 {
   "summary": {
     "title": "サーバー",
-    "hostsFleetLabel": "ホストフリート",
+    "hostsFleetLabel": "サーバー",
     "servicesLabel": "サービス",
     "activeLocksLabel": "アクティブなロック"
   },
@@ -15,8 +15,8 @@
     "buttonRefreshingTitle": "フリート状態を更新中..."
   },
   "filterToolbar": {
-    "allHosts": "すべてのホスト ({{count}})",
-    "searchPlaceholder": "ホスト、サービス、プロファイルを検索...",
+    "allHosts": "すべてのサーバー ({{count}})",
+    "searchPlaceholder": "サーバー、サービス、プロファイルを検索...",
     "clearSearchAriaLabel": "検索をクリア",
     "clearSearchTitle": "検索をクリア"
   },

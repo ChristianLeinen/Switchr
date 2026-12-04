@@ -1,7 +1,7 @@
 {
   "summary": {
     "title": "服务器",
-    "hostsFleetLabel": "主机集群",
+    "hostsFleetLabel": "服务器",
     "servicesLabel": "服务数量",
     "activeLocksLabel": "活动锁定"
   },
@@ -15,8 +15,8 @@
     "buttonRefreshingTitle": "正在刷新集群状态..."
   },
   "filterToolbar": {
-    "allHosts": "全部主机 ({{count}})",
-    "searchPlaceholder": "搜索主机、服务或配置文件...",
+    "allHosts": "全部服务器 ({{count}})",
+    "searchPlaceholder": "搜索服务器、服务或配置文件...",
     "clearSearchAriaLabel": "清除搜索",
     "clearSearchTitle": "清除搜索"
   },
