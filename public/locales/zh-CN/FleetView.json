@@ -16,8 +16,6 @@
   },
   "filterToolbar": {
     "allHosts": "全部主机 ({{count}})",
-    "windowsWinRm": "Windows / WinRM",
-    "linuxSsh": "Linux / SSH",
     "searchPlaceholder": "搜索主机、服务或配置文件...",
     "clearSearchAriaLabel": "清除搜索",
     "clearSearchTitle": "清除搜索"

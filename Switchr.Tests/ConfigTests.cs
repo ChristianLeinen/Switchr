@@ -21,6 +21,7 @@ public class ConfigTests
         hosts:
           - id: "test-win"
             name: "Test Windows Host"
+            category: "Production"
             os_type: "windows"
             hostname: "10.0.0.1"
             port: 5985
@@ -61,6 +62,7 @@ public class ConfigTests
         Assert.Single(config.Hosts);
         var host = config.Hosts[0];
         Assert.Equal("test-win", host.Id);
+        Assert.Equal("Production", host.Category);
         Assert.Equal("10.0.0.1", host.Hostname);
         Assert.Equal("windows", host.OsType);
         Assert.Equal("admin", host.EffectiveUsername);
@@ -132,6 +134,7 @@ public class ConfigTests
         var config = deserializer.Deserialize<SwitchrConfig>(yaml);
 
         Assert.NotNull(config);
+        Assert.Null(config.Hosts[0].Category);
         var svc = Assert.Single(config.Services);
         var profile = Assert.Single(svc.Profiles);
         Assert.Equal("prod-high", profile.Name);

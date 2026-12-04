@@ -16,8 +16,6 @@
   },
   "filterToolbar": {
     "allHosts": "すべてのホスト ({{count}})",
-    "windowsWinRm": "Windows / WinRM",
-    "linuxSsh": "Linux / SSH",
     "searchPlaceholder": "ホスト、サービス、プロファイルを検索...",
     "clearSearchAriaLabel": "検索をクリア",
     "clearSearchTitle": "検索をクリア"

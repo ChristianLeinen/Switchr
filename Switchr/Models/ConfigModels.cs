@@ -184,6 +184,10 @@ public record HostConfig
     [JsonPropertyName("name")]
     public string Name { get; init; } = string.Empty;
 
+    [YamlMember(Alias = "category")]
+    [JsonPropertyName("category")]
+    public string? Category { get; init; }
+
     [YamlMember(Alias = "os_type")]
     [JsonPropertyName("os_type")]
     public string OsType { get; init; } = "windows"; // "windows" or "unix"
@@ -365,6 +369,7 @@ public record ServiceStateViewDto(
 public record HostStateViewDto(
     [property: JsonPropertyName("id")] string Id,
     [property: JsonPropertyName("name")] string Name,
+    [property: JsonPropertyName("category")] string? Category,
     [property: JsonPropertyName("os_type")] string OsType,
     [property: JsonPropertyName("hostname")] string Hostname,
     [property: JsonPropertyName("port")] int Port,

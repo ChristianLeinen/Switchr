@@ -64,6 +64,7 @@ interface ServiceConfig {
 interface HostConfig {
   id: string;
   name: string;
+  category?: string | null;
   os_type: 'windows' | 'unix';
   hostname: string;
   port: number;
@@ -423,6 +424,7 @@ async function bootstrap() {
 
       return {
         ...safeHost,
+        category: host.category?.trim() || null,
         services,
       };
     });

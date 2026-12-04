@@ -14,6 +14,7 @@ export interface HostAuth {
 export interface TargetHost {
   id: string;
   name: string;
+  category?: string | null;
   os_type: OSType;
   hostname: string;
   port: number;

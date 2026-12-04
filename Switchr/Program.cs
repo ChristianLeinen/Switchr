@@ -110,6 +110,7 @@ app.MapGet("/api/inventory", (SwitchrConfig config, JobManager jobManager) =>
         hostsDto.Add(new HostStateViewDto(
             Id: host.Id,
             Name: host.Name,
+            Category: string.IsNullOrWhiteSpace(host.Category) ? null : host.Category.Trim(),
             OsType: host.OsType,
             Hostname: host.Hostname,
             Port: host.Port,

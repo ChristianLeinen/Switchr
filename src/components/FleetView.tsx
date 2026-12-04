@@ -1,4 +1,4 @@
-import React, { Suspense, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Server,
   Terminal,
@@ -40,11 +40,28 @@ export const FleetView: React.FC<FleetViewProps> = ({
 }) => {
   const { t, i18n } = useTranslation('FleetView');
   const locale = i18n.resolvedLanguage || i18n.language;
-  const [osFilter, setOsFilter] = useState<'all' | 'windows' | 'unix'>('all');
+  const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProfiles, setSelectedProfiles] = useState<Record<string, string>>({});
   const [selectedHostForDetails, setSelectedHostForDetails] = useState<TargetHost | null>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const categories = useMemo(() => {
+    const unique = new Set<string>();
+    hosts.forEach((host) => {
+      const trimmed = host.category?.trim();
+      if (trimmed) {
+        unique.add(trimmed);
+      }
+    });
+    return Array.from(unique);
+  }, [hosts]);
+
+  useEffect(() => {
+    if (categoryFilter !== 'all' && !categories.includes(categoryFilter)) {
+      setCategoryFilter('all');
+    }
+  }, [categories, categoryFilter]);
 
   const handleProfileSelect = (serviceId: string, profileName: string) => {
     setSelectedProfiles((prev) => ({ ...prev, [serviceId]: profileName }));
@@ -53,7 +70,7 @@ export const FleetView: React.FC<FleetViewProps> = ({
   // Filter hosts and services contextually
   const trimmedQuery = searchQuery.trim().toLowerCase();
   const filteredHostEntries = hosts
-    .filter((host) => osFilter === 'all' || host.os_type === osFilter)
+    .filter((host) => categoryFilter === 'all' || host.category?.trim() === categoryFilter)
     .map((host) => {
       const hostServices = services.filter((s) => s.host_id === host.id);
       if (!trimmedQuery) {
@@ -159,35 +176,35 @@ export const FleetView: React.FC<FleetViewProps> = ({
 
       {/* Filter Toolbar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        {/* OS Filter Segmented Control */}
-        <div className="flex items-center gap-1 p-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shrink-0 shadow-sm transition-colors duration-150">
+        {/* Category Filter Segmented Control */}
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shrink-0 shadow-sm transition-colors duration-150">
           <button
-            onClick={() => setOsFilter('all')}
-            className={`px-3 py-1.5 text-xs font-medium rounded transition-colors ${osFilter === 'all'
-              ? 'bg-sky-600 text-white font-semibold shadow-sm'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
+            type="button"
+            onClick={() => setCategoryFilter('all')}
+            aria-pressed={categoryFilter === 'all'}
+            className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 ${
+              categoryFilter === 'all'
+                ? 'bg-sky-600 text-white font-semibold shadow-sm'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+            }`}
           >
             {t('filterToolbar.allHosts', { count: hosts.length })}
           </button>
-          <button
-            onClick={() => setOsFilter('windows')}
-            className={`px-3 py-1.5 text-xs font-medium rounded transition-colors ${osFilter === 'windows'
-              ? 'bg-sky-600 text-white font-semibold shadow-sm'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setCategoryFilter(category)}
+              aria-pressed={categoryFilter === category}
+              className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 ${
+                categoryFilter === category
+                  ? 'bg-sky-600 text-white font-semibold shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
               }`}
-          >
-            {t('filterToolbar.windowsWinRm')}
-          </button>
-          <button
-            onClick={() => setOsFilter('unix')}
-            className={`px-3 py-1.5 text-xs font-medium rounded transition-colors ${osFilter === 'unix'
-              ? 'bg-sky-600 text-white font-semibold shadow-sm'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-              }`}
-          >
-            {t('filterToolbar.linuxSsh')}
-          </button>
+            >
+              {category}
+            </button>
+          ))}
         </div>
 
         {/* Search Input */}

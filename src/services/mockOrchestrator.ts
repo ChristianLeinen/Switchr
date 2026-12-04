@@ -15,6 +15,7 @@ export const INITIAL_HOSTS: TargetHost[] = [
   {
     id: 'win-prod-01',
     name: 'Windows Core Gateway',
+    category: 'Production',
     os_type: 'windows',
     hostname: '192.168.10.45',
     port: 5985,
@@ -29,6 +30,7 @@ export const INITIAL_HOSTS: TargetHost[] = [
   {
     id: 'win-stage-02',
     name: 'Windows Staging Worker',
+    category: 'Staging',
     os_type: 'windows',
     hostname: '192.168.10.46',
     port: 5986,
@@ -43,6 +45,7 @@ export const INITIAL_HOSTS: TargetHost[] = [
   {
     id: 'unix-prod-01',
     name: 'Linux Edge Proxy & Ingestion',
+    category: 'Production',
     os_type: 'unix',
     hostname: '10.200.4.12',
     port: 22,
@@ -56,6 +59,7 @@ export const INITIAL_HOSTS: TargetHost[] = [
   {
     id: 'unix-db-cache-01',
     name: 'Linux Redis & Session Daemon',
+    category: 'Development',
     os_type: 'unix',
     hostname: '10.200.4.18',
     port: 22,

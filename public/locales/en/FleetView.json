@@ -16,8 +16,6 @@
   },
   "filterToolbar": {
     "allHosts": "All Hosts ({{count}})",
-    "windowsWinRm": "Windows / WinRM",
-    "linuxSsh": "Linux / SSH",
     "searchPlaceholder": "Search hosts, services, or profiles...",
     "clearSearchAriaLabel": "Clear search",
     "clearSearchTitle": "Clear search"
