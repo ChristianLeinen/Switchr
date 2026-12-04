@@ -59,6 +59,80 @@ hosts:
       key_path: "~/.ssh/id_ed25519"
     description: "Debian 12 cluster node for cache partitioning and session store"
 
+  - id: "win-dev-01"
+    name: "Windows Dev API Sandbox"
+    category: "Development"
+    os_type: "windows"
+    hostname: "192.168.20.11"
+    port: 5985
+    use_ssl: false
+    auth:
+      type: "password"
+      username: "dev_svc"
+      password_env: "WIN_DEV_PASSWORD"
+    description: "Development API sandbox running OAuth token issuer and local test endpoints"
+
+  - id: "unix-dev-02"
+    name: "Linux Dev Queue Worker"
+    category: "Development"
+    os_type: "unix"
+    hostname: "10.200.20.14"
+    port: 22
+    auth:
+      type: "key"
+      username: "dev_agent"
+      key_path: "~/.ssh/id_ed25519"
+    description: "Ubuntu 24.04 LTS background job worker for feature branch builds"
+
+  - id: "unix-test-01"
+    name: "Linux QA Integration Runner"
+    category: "Testing"
+    os_type: "unix"
+    hostname: "10.200.30.21"
+    port: 22
+    auth:
+      type: "key"
+      username: "qa_runner"
+      key_path: "~/.ssh/switchr_qa_rsa"
+    description: "Automated end-to-end integration test host with configurable payment mocks"
+
+  - id: "win-test-02"
+    name: "Windows QA Reporting Node"
+    category: "Testing"
+    os_type: "windows"
+    hostname: "192.168.30.22"
+    port: 5986
+    use_ssl: true
+    auth:
+      type: "password"
+      username: "qa_deploy"
+      password_env: "WIN_QA_PASSWORD"
+    description: "Windows Server 2022 reporting service node for QA regression runs"
+
+  - id: "unix-test-03"
+    name: "Linux Load & Chaos Agent"
+    category: "Testing"
+    os_type: "unix"
+    hostname: "10.200.30.25"
+    port: 22
+    auth:
+      type: "key"
+      username: "qa_runner"
+      key_path: "~/.ssh/switchr_qa_rsa"
+    description: "Synthetic stress-testing node simulating peak traffic and failover scenarios"
+
+  - id: "unix-stage-01"
+    name: "Linux Staging Payment Gateway"
+    category: "Staging"
+    os_type: "unix"
+    hostname: "10.200.40.15"
+    port: 22
+    auth:
+      type: "key"
+      username: "stage_deploy"
+      key_path: "~/.ssh/switchr_stage_rsa"
+    description: "Pre-production ISO-20022 payment gateway mirror for release sign-off"
+
 services:
   - id: "svc-fin-router"
     host_id: "win-prod-01"
@@ -280,3 +354,221 @@ services:
             script_path: "/usr/local/bin/redis-start.sh"
             parameters: []
             timeout_seconds: 30
+
+  - id: "svc-win-dev-auth"
+    host_id: "win-dev-01"
+    name: "Auth Token Service"
+    service_type: "windows_service"
+    verification_service_name: "DevAuthSvc"
+    active_profile_path: "C:\\Services\\DevAuth\\active_profile.txt"
+    description: "Local identity and OAuth2 token issuer for development clients"
+    profiles:
+      - name: "dev-oidc-sandbox"
+        description: "Standard OIDC validation against internal sandbox tenant"
+        scripts:
+          - name: "Stop service"
+            script_path: "C:\\Services\\DevAuth\\scripts\\stop.bat"
+            parameters: []
+            timeout_seconds: 45
+          - name: "Copy configuration"
+            script_path: "C:\\Services\\DevAuth\\scripts\\apply.bat"
+            parameters: ["--mode", "oidc-sandbox"]
+            timeout_seconds: 60
+          - name: "Start service"
+            script_path: "C:\\Services\\DevAuth\\scripts\\start.bat"
+            parameters: []
+            timeout_seconds: 45
+
+      - name: "dev-local-bypass"
+        description: "Mock JWT claims enabled for offline UI testing"
+        scripts:
+          - name: "Stop service"
+            script_path: "C:\\Services\\DevAuth\\scripts\\stop.bat"
+            parameters: []
+            timeout_seconds: 45
+          - name: "Copy configuration"
+            script_path: "C:\\Services\\DevAuth\\scripts\\apply.bat"
+            parameters: ["--mode", "local-bypass"]
+            timeout_seconds: 60
+          - name: "Start service"
+            script_path: "C:\\Services\\DevAuth\\scripts\\start.bat"
+            parameters: []
+            timeout_seconds: 45
+
+  - id: "svc-win-dev-restart"
+    host_id: "win-dev-01"
+    name: "Restart"
+    service_type: "windows_service"
+    verification_service_name: "DevApiHost"
+    description: "Restart service"
+    profiles:
+      - name: "Restart"
+        description: "Restart the service without changing the configuration"
+        scripts:
+          - name: "Stop service"
+            script_path: "C:\\Services\\DevApi\\scripts\\stop.bat"
+            parameters: []
+            timeout_seconds: 45
+          - name: "Start service"
+            script_path: "C:\\Services\\DevApi\\scripts\\start.bat"
+            parameters: []
+            timeout_seconds: 45
+
+  - id: "svc-unix-dev-restart"
+    host_id: "unix-dev-02"
+    name: "Restart"
+    service_type: "systemd"
+    verification_service_name: "dev-queue-worker"
+    description: "Restart service"
+    profiles:
+      - name: "Restart"
+        description: "Restart the service without changing the configuration"
+        scripts:
+          - name: "Restart worker"
+            script_path: "/opt/dev-worker/restart.sh"
+            parameters: []
+            timeout_seconds: 45
+
+  - id: "svc-qa-harness"
+    host_id: "unix-test-01"
+    name: "Integration Harness"
+    service_type: "systemd"
+    verification_service_name: "qa-harness"
+    active_profile_path: "/opt/qa-harness/active_profile.txt"
+    description: "Configurable QA downstream stub routing service"
+    profiles:
+      - name: "qa-mock-payments"
+        description: "Deterministic mock responses for automated nightly suites"
+        scripts:
+          - name: "Stop service"
+            script_path: "/opt/qa-harness/stop.sh"
+            parameters: []
+            timeout_seconds: 30
+          - name: "Apply profile"
+            script_path: "/opt/qa-harness/apply.sh"
+            parameters: ["--stub", "payments"]
+            timeout_seconds: 60
+          - name: "Start service"
+            script_path: "/opt/qa-harness/start.sh"
+            parameters: []
+            timeout_seconds: 30
+
+      - name: "qa-sandbox-live"
+        description: "Routes calls to external partner sandbox endpoints"
+        scripts:
+          - name: "Stop service"
+            script_path: "/opt/qa-harness/stop.sh"
+            parameters: []
+            timeout_seconds: 30
+          - name: "Apply profile"
+            script_path: "/opt/qa-harness/apply.sh"
+            parameters: ["--stub", "partner-sandbox"]
+            timeout_seconds: 60
+          - name: "Start service"
+            script_path: "/opt/qa-harness/start.sh"
+            parameters: []
+            timeout_seconds: 30
+
+  - id: "svc-qa-runner-restart"
+    host_id: "unix-test-01"
+    name: "Restart"
+    service_type: "systemd"
+    verification_service_name: "qa-harness"
+    description: "Restart service"
+    profiles:
+      - name: "Restart"
+        description: "Restart the service without changing the configuration"
+        scripts:
+          - name: "Restart runner"
+            script_path: "/opt/qa-harness/restart.sh"
+            parameters: []
+            timeout_seconds: 45
+
+  - id: "svc-win-test-restart"
+    host_id: "win-test-02"
+    name: "Restart"
+    service_type: "windows_service"
+    verification_service_name: "QaReportingSvc"
+    description: "Restart service"
+    profiles:
+      - name: "Restart"
+        description: "Restart the service without changing the configuration"
+        scripts:
+          - name: "Stop service"
+            script_path: "C:\\Services\\QaReporting\\stop.bat"
+            parameters: []
+            timeout_seconds: 60
+          - name: "Start service"
+            script_path: "C:\\Services\\QaReporting\\start.bat"
+            parameters: []
+            timeout_seconds: 60
+
+  - id: "svc-unix-load-restart"
+    host_id: "unix-test-03"
+    name: "Restart"
+    service_type: "systemd"
+    verification_service_name: "load-agent"
+    description: "Restart service"
+    profiles:
+      - name: "Restart"
+        description: "Restart the service without changing the configuration"
+        scripts:
+          - name: "Restart agent"
+            script_path: "/opt/load-agent/restart.sh"
+            parameters: []
+            timeout_seconds: 45
+
+  - id: "svc-stage-gateway"
+    host_id: "unix-stage-01"
+    name: "Payment Connector"
+    service_type: "systemd"
+    verification_service_name: "stage-pay-gw"
+    active_profile_path: "/opt/pay-gw/active_profile.txt"
+    description: "Staging ISO-20022 clearing connector"
+    profiles:
+      - name: "staging-iso20022"
+        description: "Full XML schema validation against staging clearing simulator"
+        scripts:
+          - name: "Stop service"
+            script_path: "/opt/pay-gw/stop.sh"
+            parameters: []
+            timeout_seconds: 30
+          - name: "Apply profile"
+            script_path: "/opt/pay-gw/apply.sh"
+            parameters: ["--profile", "iso20022"]
+            timeout_seconds: 60
+          - name: "Start service"
+            script_path: "/opt/pay-gw/start.sh"
+            parameters: []
+            timeout_seconds: 30
+
+      - name: "staging-maintenance"
+        description: "Returns HTTP 503 maintenance page during schema upgrades"
+        scripts:
+          - name: "Stop service"
+            script_path: "/opt/pay-gw/stop.sh"
+            parameters: []
+            timeout_seconds: 30
+          - name: "Apply profile"
+            script_path: "/opt/pay-gw/apply.sh"
+            parameters: ["--profile", "maintenance"]
+            timeout_seconds: 60
+          - name: "Start service"
+            script_path: "/opt/pay-gw/start.sh"
+            parameters: []
+            timeout_seconds: 30
+
+  - id: "svc-stage-gw-restart"
+    host_id: "unix-stage-01"
+    name: "Restart"
+    service_type: "systemd"
+    verification_service_name: "stage-pay-gw"
+    description: "Restart service"
+    profiles:
+      - name: "Restart"
+        description: "Restart the service without changing the configuration"
+        scripts:
+          - name: "Restart gateway"
+            script_path: "/opt/pay-gw/restart.sh"
+            parameters: []
+            timeout_seconds: 45
