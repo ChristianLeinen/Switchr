@@ -1,6 +1,6 @@
 {
   "summary": {
-    "title": "集群与服务",
+    "title": "服务器",
     "hostsFleetLabel": "主机集群",
     "servicesLabel": "服务数量",
     "activeLocksLabel": "活动锁定"

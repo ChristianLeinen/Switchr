@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "审计历史",
+    "title": "日志",
     "exportJson": "导出 JSON",
     "reset": "重置"
   },

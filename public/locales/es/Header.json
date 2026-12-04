@@ -4,8 +4,8 @@
   },
   "nav": {
     "ariaLabel": "Navegación principal",
-    "fleet": "Flota y Servicios",
-    "audit": "Historial de Auditoría"
+    "fleet": "Servidores",
+    "audit": "Logs"
   },
   "telemetry": {
     "locks_one": "{{count}} bloqueo",

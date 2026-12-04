@@ -4,8 +4,8 @@
   },
   "nav": {
     "ariaLabel": "メインナビゲーション",
-    "fleet": "フリート & サービス",
-    "audit": "監査履歴"
+    "fleet": "サーバー",
+    "audit": "ログ"
   },
   "telemetry": {
     "locks_one": "{{count}} 件のロック",

@@ -4,8 +4,8 @@
   },
   "nav": {
     "ariaLabel": "Hauptnavigation",
-    "fleet": "Flotte & Dienste",
-    "audit": "Audit-Historie"
+    "fleet": "Server",
+    "audit": "Logs"
   },
   "telemetry": {
     "locks_one": "{{count}} Sperre",

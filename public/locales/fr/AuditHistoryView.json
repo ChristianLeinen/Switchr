@@ -1,6 +1,6 @@
 {
   "header": {
-    "title": "Historique d'audit",
+    "title": "Logs",
     "exportJson": "Exporter JSON",
     "reset": "Réinitialiser"
   },

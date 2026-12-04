@@ -4,8 +4,8 @@
   },
   "nav": {
     "ariaLabel": "主导航",
-    "fleet": "集群与服务",
-    "audit": "审计历史"
+    "fleet": "服务器",
+    "audit": "日志"
   },
   "telemetry": {
     "locks_one": "{{count}} 个锁定",
